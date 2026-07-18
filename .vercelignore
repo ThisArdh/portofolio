@@ -1,0 +1,3 @@
+# Hanya sajikan index.html ke publik — dokumen perencanaan tidak perlu di-deploy
+plans/
+README.md

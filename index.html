@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio — Syamil Al Hafizh Ardhianto</title>
+  <meta name="description" content="Portofolio Syamil Al Hafizh Ardhianto — pelajar SMA Adzkia Islamic School yang membangun aplikasi PHANTOM & Mutabaah Yaumiyah." />
+
+  <!-- Tailwind Play CDN (tanpa build; butuh internet saat pertama load) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font web -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            phantom: { DEFAULT: '#06b6d4', soft: '#22d3ee', deep: '#0e7490' },
+            mutabaah: { DEFAULT: '#1f7fd1', soft: '#3b9ae8', deep: '#155fa0' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --grad-hero: linear-gradient(120deg, #7c3aed 0%, #4f46e5 45%, #d946ef 100%);
+      --accent-phantom: #06b6d4;
+      --accent-mutabaah: #1f7fd1;
+    }
+
+    body { background: #fbfbfe; }
+
+    /* Teks dengan isian gradient */
+    .text-gradient {
+      background: var(--grad-hero);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Blob gradient animatif di latar hero */
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(64px);
+      opacity: 0.5;
+      animation: float 14s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(30px, -40px) scale(1.08); }
+      66%      { transform: translate(-25px, 25px) scale(0.94); }
+    }
+
+    /* Gradient hero yang bergeser halus */
+    .animate-grad {
+      background-size: 200% 200%;
+      animation: gradshift 9s ease infinite;
+    }
+    @keyframes gradshift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* Marquee tech stack */
+    .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track { display: flex; width: max-content; gap: .75rem; animation: marquee 34s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Reveal saat masuk viewport */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Offset agar anchor tidak tertutup navbar sticky */
+    section[id] { scroll-margin-top: 84px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .animate-grad, .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-800 antialiased selection:bg-fuchsia-200/60">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <!-- Logo / nama -->
+      <a href="#beranda" class="flex items-center gap-2.5 font-display font-bold">
+        <span class="grid h-9 w-9 place-items-center rounded-xl text-white shadow-lg shadow-indigo-500/20"
+              style="background: var(--grad-hero)">SA</span>
+        <span class="text-lg tracking-tight text-slate-900">Syamil</span>
+      </a>
+
+      <!-- Link desktop -->
+      <ul class="hidden items-center gap-1 md:flex">
+        <li><a class="nav-link rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-900/5 hover:text-slate-900" href="#beranda">Beranda</a></li>
+        <li><a class="nav-link rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-900/5 hover:text-slate-900" href="#tentang">Tentang</a></li>
+        <li><a class="nav-link rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-900/5 hover:text-slate-900" href="#proyek">Proyek</a></li>
+      </ul>
+
+      <!-- Tombol menu mobile -->
+      <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-lg text-slate-700 hover:bg-slate-900/5 md:hidden" aria-label="Buka menu" aria-expanded="false">
+        <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="19" y2="6"/><line x1="3" y1="11" x2="19" y2="11"/><line x1="3" y1="16" x2="19" y2="16"/></svg>
+      </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden border-t border-slate-200/70 bg-white/90 backdrop-blur md:hidden">
+      <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
+        <li><a class="mobile-link block rounded-lg px-3 py-2.5 font-semibold text-slate-700 hover:bg-slate-900/5" href="#beranda">Beranda</a></li>
+        <li><a class="mobile-link block rounded-lg px-3 py-2.5 font-semibold text-slate-700 hover:bg-slate-900/5" href="#tentang">Tentang</a></li>
+        <li><a class="mobile-link block rounded-lg px-3 py-2.5 font-semibold text-slate-700 hover:bg-slate-900/5" href="#proyek">Proyek</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="beranda" class="relative flex min-h-screen items-center overflow-hidden px-5 pt-24 pb-16">
+      <!-- Blob latar -->
+      <div class="blob -left-24 top-10 h-72 w-72" style="background:#8b5cf6"></div>
+      <div class="blob right-0 top-40 h-80 w-80" style="background:#d946ef; animation-delay:-4s"></div>
+      <div class="blob bottom-0 left-1/3 h-64 w-64" style="background:#6366f1; animation-delay:-8s"></div>
+
+      <div class="relative mx-auto max-w-3xl">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-slate-600 backdrop-blur">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Portofolio &amp; Karya Aplikasi
+          </span>
+
+          <h1 class="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            Halo, saya <span class="text-gradient animate-grad">Syamil</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+            Pelajar SMA Adzkia Islamic School (kelas 11 IPA) yang tertarik pada pengembangan aplikasi. Dua karya unggulan saya:
+            <span class="font-semibold text-phantom-deep">PHANTOM</span> dan
+            <span class="font-semibold text-mutabaah-deep">Mutabaah Yaumiyah</span>.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#proyek" class="rounded-xl px-6 py-3 font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:opacity-90" style="background:var(--grad-hero)">Lihat Proyek</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator scroll -->
+      <a href="#tentang" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-400 transition hover:text-slate-600" aria-label="Scroll ke bawah">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce"><polyline points="6 9 13 16 20 9"/></svg>
+      </a>
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+    <section id="tentang" class="px-5 py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-widest text-indigo-500">Tentang</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Tentang Saya</h2>
+          <p class="mt-3 max-w-2xl text-slate-500">Sedikit tentang siapa saya dan apa yang saya kerjakan.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+          <!-- Bio + stat -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <div class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-600">
+              👋 Perkenalan
+            </div>
+
+            <p class="mt-5 leading-relaxed text-slate-600">
+              Halo! Saya <span class="font-semibold text-slate-900">Syamil Al Hafizh Ardhianto</span>, pelajar kelas
+              <span class="font-semibold text-slate-900">11 IPA</span> di <span class="font-semibold text-slate-900">SMA Adzkia Islamic School</span>.
+              Saya punya ketertarikan besar dalam pengembangan aplikasi.
+            </p>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              Beberapa pekan terakhir ini saya mengikuti pelatihan pengembangan aplikasi, dan sudah berhasil membangun
+              beberapa aplikasi — di antaranya <span class="font-semibold text-phantom-deep">PHANTOM</span> (IoT pemantauan
+              kebersihan toilet masjid) dan <span class="font-semibold text-mutabaah-deep">Mutabaah Yaumiyah</span>
+              (pencatatan amalan harian santri). Saya senang membuat teknologi yang bermanfaat untuk lingkungan sekolah &amp; masjid.
+            </p>
+
+            <!-- Statistik ringkas -->
+            <div class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-100 pt-6">
+              <div>
+                <p class="font-display text-3xl font-bold text-gradient">2</p>
+                <p class="mt-1 text-xs font-medium text-slate-500">Aplikasi Unggulan</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl font-bold text-gradient">IoT+Web</p>
+                <p class="mt-1 text-xs font-medium text-slate-500">Bidang Garapan</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl font-bold text-gradient">11 IPA</p>
+                <p class="mt-1 text-xs font-medium text-slate-500">SMA Adzkia Islamic School</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keahlian -->
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-8 shadow-sm" style="transition-delay:.08s">
+            <h3 class="font-display text-lg font-bold text-slate-900">Keahlian &amp; Teknologi</h3>
+            <p class="mt-1 text-sm text-slate-500">Perkakas yang saya pakai membangun kedua aplikasi.</p>
+
+            <div class="mt-6 space-y-5">
+              <div>
+                <p class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Frontend
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Next.js</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">React</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">TypeScript</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+                  <span class="h-1.5 w-1.5 rounded-full" style="background:var(--accent-mutabaah)"></span> Backend &amp; Data
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Supabase</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">PostgreSQL</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Edge Functions</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">RLS / Auth</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+                  <span class="h-1.5 w-1.5 rounded-full" style="background:var(--accent-phantom)"></span> IoT &amp; Hardware
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">ESP32</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">PlatformIO</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Sensor SGP40/SHT31</span>
+                  <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700">Telegram Bot API</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu fokus -->
+        <div class="mt-6 grid gap-6 sm:grid-cols-3">
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="grid h-11 w-11 place-items-center rounded-xl text-xl text-white" style="background:var(--accent-phantom)">📡</div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Solusi IoT</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Merancang perangkat pintar berbasis ESP32 &amp; sensor untuk memantau kondisi dunia nyata.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" style="transition-delay:.08s">
+            <div class="grid h-11 w-11 place-items-center rounded-xl text-xl text-white" style="background:var(--accent-mutabaah)">💻</div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Aplikasi Web</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Membangun web app modern &amp; mobile-first dengan Next.js dan Supabase.</p>
+          </div>
+          <div class="reveal rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" style="transition-delay:.16s">
+            <div class="grid h-11 w-11 place-items-center rounded-xl text-xl text-white" style="background:var(--grad-hero)">🎯</div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Bermanfaat</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-500">Teknologi yang menjawab kebutuhan nyata di lingkungan sekolah &amp; masjid.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYEK (stub Fase 3 & 4) ================= -->
+    <section id="proyek" class="px-5 py-20">
+      <div class="mx-auto max-w-6xl">
+        <div class="reveal">
+          <p class="text-sm font-bold uppercase tracking-widest text-indigo-500">Karya</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Proyek Unggulan</h2>
+          <p class="mt-3 max-w-2xl text-slate-500">Dua aplikasi yang saya kembangkan — detail dokumentasi, arsitektur, dan mockup menyusul di fase berikutnya.</p>
+        </div>
+
+        <div class="mt-10 space-y-12">
+
+          <!-- ========== KARTU PHANTOM ========== -->
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" style="border-top:5px solid var(--accent-phantom)">
+            <!-- Header -->
+            <div class="border-b border-slate-100 bg-gradient-to-br from-cyan-50 to-white p-7 sm:p-9">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-phantom px-3 py-1 text-xs font-bold text-white">📡 IoT · Sistem Pemantauan</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-200 bg-white px-3 py-1 text-xs font-semibold text-phantom-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-500"></span> Status: Fase 1 aktif
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">PHANTOM</h3>
+              <p class="mt-1 text-lg font-semibold text-phantom-deep">Pantau Higienitas Toilet Masjid</p>
+              <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+                Sistem IoT untuk memantau kebersihan toilet masjid secara real-time. Dua node sensor bertenaga baterai
+                mengukur bau, pemakaian, okupansi, level air, dan genangan — lalu mengirim notifikasi Telegram ke marbot
+                dan menampilkan status live di dashboard pengurus serta halaman publik ber-QR untuk jamaah.
+              </p>
+            </div>
+
+            <div class="grid gap-8 p-7 sm:p-9 lg:grid-cols-2">
+              <!-- Latar belakang -->
+              <div>
+                <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                  <span class="grid h-6 w-6 place-items-center rounded-md bg-cyan-100 text-phantom-deep">1</span> Latar Belakang
+                </h4>
+                <p class="mt-3 leading-relaxed text-slate-600">
+                  Toilet masjid kotor mengikuti ritme jamaah — memuncak saat sholat, terutama Jumat — sementara
+                  pembersihan berjalan berdasarkan kebiasaan atau keluhan. Marbot sering datang terlambat (sudah bau)
+                  atau sia-sia (masih bersih). Tak ada cara memantau dari jauh: seberapa bau, berapa kali dipakai,
+                  cukupkah air tandon, atau apakah lantai tergenang. Tantangannya: toilet <span class="font-semibold text-slate-800">tanpa stopkontak</span>
+                  (wajib baterai), lembap, dan biaya operasional harus mendekati nol.
+                </p>
+              </div>
+
+              <!-- Fitur utama -->
+              <div>
+                <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                  <span class="grid h-6 w-6 place-items-center rounded-md bg-cyan-100 text-phantom-deep">2</span> Fitur Utama
+                </h4>
+                <ul class="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Sensor bau VOC (SGP40 + SHT31) per ruangan</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Hitung pemakaian per bilik (reed switch)</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Deteksi okupansi (PIR) — tahan notif saat ramai</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Level air tandon + deteksi banjir lantai</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Notifikasi Telegram + tombol "✅ Sudah Dibersihkan"</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Halaman publik QR: jamaah lihat status &amp; lapor</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Sadar jadwal sholat (pengingat pra-Jumat)</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-phantom">✓</span> Node baterai + deep sleep (tanpa listrik PLN)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Cara kerja / arsitektur -->
+            <div class="border-t border-slate-100 bg-slate-50/60 p-7 sm:p-9">
+              <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                <span class="grid h-6 w-6 place-items-center rounded-md bg-cyan-100 text-phantom-deep">3</span> Cara Kerja &amp; Arsitektur
+              </h4>
+
+              <!-- Sumber → inti -->
+              <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center">
+                <div class="flex-1 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">📟</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Node ESP32</p>
+                  <p class="text-xs text-slate-500">baterai · deep sleep · sensor</p>
+                </div>
+                <svg class="mx-auto h-5 w-5 rotate-90 text-cyan-400 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+                <div class="flex-1 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">☁️</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Supabase</p>
+                  <p class="text-xs text-slate-500">Edge Function <code class="rounded bg-slate-100 px-1">ingest</code> · validasi &amp; simpan</p>
+                </div>
+                <svg class="mx-auto h-5 w-5 rotate-90 text-cyan-400 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+                <div class="flex-1 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">🗄️</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Postgres + Realtime</p>
+                  <p class="text-xs text-slate-500">state machine status ruangan</p>
+                </div>
+              </div>
+
+              <!-- konektor -->
+              <div class="my-2 flex justify-center">
+                <svg class="h-5 w-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+
+              <!-- fan-out ke 3 keluaran -->
+              <div class="grid gap-3 sm:grid-cols-3">
+                <div class="rounded-xl border border-cyan-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">📊</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Dashboard Pengurus</p>
+                  <p class="text-xs text-slate-500">status live · grafik · pengaturan</p>
+                </div>
+                <div class="rounded-xl border border-cyan-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">💬</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Telegram Marbot</p>
+                  <p class="text-xs text-slate-500">notif + tombol konfirmasi</p>
+                </div>
+                <div class="rounded-xl border border-cyan-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">📱</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Halaman QR Jamaah</p>
+                  <p class="text-xs text-slate-500">lihat status · lapor kotor</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mockup dashboard -->
+            <div class="border-t border-slate-100 p-7 sm:p-9">
+              <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                <span class="grid h-6 w-6 place-items-center rounded-md bg-cyan-100 text-phantom-deep">4</span> Tampilan Dashboard <span class="font-normal normal-case text-slate-400">(mockup)</span>
+              </h4>
+
+              <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
+                <!-- chrome browser -->
+                <div class="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-3 py-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+                  <span class="ml-2 flex-1 truncate rounded-md bg-white px-3 py-1 text-xs text-slate-400">toilet-masjid.vercel.app</span>
+                </div>
+                <!-- isi dashboard -->
+                <div class="bg-slate-50 p-4 sm:p-5">
+                  <div class="flex items-center justify-between">
+                    <p class="font-display text-sm font-bold text-slate-800">Dashboard Pengurus</p>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700"><span class="h-1.5 w-1.5 rounded-full bg-green-500"></span> Live</span>
+                  </div>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                    <!-- Toilet Pria -->
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                      <p class="text-xs font-medium text-slate-500">Toilet Pria</p>
+                      <p class="mt-1 inline-flex items-center gap-1.5 rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">● Bersih</p>
+                      <div class="mt-3 space-y-1 text-xs text-slate-600">
+                        <div class="flex justify-between"><span>Indeks bau</span><span class="font-bold text-slate-800">12</span></div>
+                        <div class="flex justify-between"><span>Dipakai</span><span class="font-bold text-slate-800">3×</span></div>
+                      </div>
+                    </div>
+                    <!-- Toilet Wanita -->
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                      <p class="text-xs font-medium text-slate-500">Toilet Wanita</p>
+                      <p class="mt-1 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">● Perlu Perhatian</p>
+                      <div class="mt-3 space-y-1 text-xs text-slate-600">
+                        <div class="flex justify-between"><span>Indeks bau</span><span class="font-bold text-amber-600">46</span></div>
+                        <div class="flex justify-between"><span>Dipakai</span><span class="font-bold text-slate-800">11×</span></div>
+                      </div>
+                    </div>
+                    <!-- Tandon -->
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                      <p class="text-xs font-medium text-slate-500">Tandon Air</p>
+                      <p class="mt-1 inline-flex items-center gap-1.5 rounded-full bg-cyan-100 px-2 py-0.5 text-xs font-bold text-phantom-deep">● 78%</p>
+                      <div class="mt-3">
+                        <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div class="h-full rounded-full bg-phantom" style="width:78%"></div>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-500">Cukup untuk istinja &amp; wudhu</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- slot screenshot asli -->
+              <div class="mt-3 rounded-lg border border-dashed border-cyan-300 bg-cyan-50/50 px-4 py-3 text-center text-xs text-slate-500">
+                <!-- GANTI: ganti mockup di atas / tambahkan screenshot asli dashboard PHANTOM di sini (mis. <img src="phantom-dashboard.png">) -->
+                📷 Slot screenshot asli — tempel tangkapan layar dashboard PHANTOM Anda di sini.
+              </div>
+            </div>
+
+            <!-- Footer: tech, status/roadmap, peran -->
+            <div class="grid gap-8 border-t border-slate-100 bg-slate-50/60 p-7 sm:p-9 lg:grid-cols-3">
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Tech Stack</h4>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">ESP32</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">PlatformIO</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Supabase</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Edge Functions</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Next.js</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">TypeScript</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Telegram Bot API</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Status &amp; Roadmap</h4>
+                <p class="mt-3 text-sm text-slate-600"><span class="font-bold text-phantom-deep">Fase 1 dari 11</span> (+2 fase firmware) selesai — tracer bullet <span class="italic">simulator → ingest → dashboard live</span>.</p>
+                <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  <span class="rounded bg-cyan-100 px-2 py-0.5 font-semibold text-phantom-deep">✓ Fase 1</span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-500">Notifikasi</span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-500">Konfirmasi</span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-500">QR jamaah</span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-500">Firmware</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Peran Saya</h4>
+                <p class="mt-3 text-sm text-slate-600">Perancang &amp; pengembang — merancang arsitektur sistem, skema data, Edge Function ingest, dashboard pengurus, hingga rencana firmware ESP32.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ========== KARTU MUTABAAH ========== -->
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" style="border-top:5px solid var(--accent-mutabaah)">
+            <!-- Header -->
+            <div class="border-b border-slate-100 bg-gradient-to-br from-blue-50 to-white p-7 sm:p-9">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-mutabaah px-3 py-1 text-xs font-bold text-white">💻 Web App · Mutabaah</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-mutabaah-deep">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span> Status: MVP 9 fase selesai
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Mutabaah Yaumiyah</h3>
+              <p class="mt-1 text-lg font-semibold text-mutabaah-deep">Pencatatan Amalan Harian Santri — Adzkia Islamic School</p>
+              <p class="mt-4 max-w-3xl leading-relaxed text-slate-600">
+                Aplikasi web mobile-first tempat santri mengisi amalan harian (shalat, tilawah, hafalan, dzikir, amalan sunnah),
+                melampirkan bukti, dan memantau streak &amp; progresnya. Guru pembina memantau kelas, memberi nasihat, dan
+                memverifikasi bukti; admin mengelola akun, kelas, dan item. Data per kelas bisa diekspor ke Excel.
+              </p>
+            </div>
+
+            <div class="grid gap-8 p-7 sm:p-9 lg:grid-cols-2">
+              <!-- Latar belakang -->
+              <div>
+                <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                  <span class="grid h-6 w-6 place-items-center rounded-md bg-blue-100 text-mutabaah-deep">1</span> Latar Belakang
+                </h4>
+                <p class="mt-3 leading-relaxed text-slate-600">
+                  Pembina di Adzkia ingin memantau mutabaah yaumiyah santri, tetapi pencatatannya masih manual (buku/kertas
+                  atau spreadsheet). Akibatnya siswa sering lupa mengisi, guru sulit merekap progres satu kelas, bukti amalan
+                  (mis. setoran hafalan) tidak tersimpan rapi, dan tak ada ringkasan yang bisa diekspor untuk evaluasi. Siswa
+                  pun tak punya alat sederhana untuk melihat konsistensi ibadahnya sendiri.
+                </p>
+              </div>
+
+              <!-- Fitur utama -->
+              <div>
+                <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                  <span class="grid h-6 w-6 place-items-center rounded-md bg-blue-100 text-mutabaah-deep">2</span> Fitur Utama
+                </h4>
+                <ul class="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Isi mutabaah harian (item Boolean/Angka/Pilihan)</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Unggah bukti foto/video/PDF + verifikasi guru</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Streak &amp; progress bar target bulanan</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Dashboard 3 peran (siswa / guru / admin)</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Komentar/nasihat guru per entri harian</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Ekspor Excel (.xlsx) rekap kelas</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Otorisasi RLS-first (data per peran)</li>
+                  <li class="flex gap-2 text-sm text-slate-600"><span class="mt-0.5 text-mutabaah">✓</span> Backfill tanggal lampau + late flag otomatis</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Cara kerja / arsitektur -->
+            <div class="border-t border-slate-100 bg-slate-50/60 p-7 sm:p-9">
+              <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                <span class="grid h-6 w-6 place-items-center rounded-md bg-blue-100 text-mutabaah-deep">3</span> Cara Kerja &amp; Arsitektur
+              </h4>
+
+              <!-- siswa → supabase -->
+              <div class="mt-5 flex flex-col items-stretch gap-3 md:flex-row md:items-center">
+                <div class="flex-1 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">📱</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Siswa</p>
+                  <p class="text-xs text-slate-500">isi mutabaah harian + bukti</p>
+                </div>
+                <svg class="mx-auto h-5 w-5 rotate-90 text-blue-400 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+                <div class="flex-1 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">🔒</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Supabase</p>
+                  <p class="text-xs text-slate-500">Postgres + Auth + Storage · <span class="font-semibold text-mutabaah-deep">RLS</span></p>
+                </div>
+              </div>
+
+              <!-- konektor -->
+              <div class="my-2 flex justify-center">
+                <svg class="h-5 w-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+
+              <!-- fan-out ke guru & admin -->
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-blue-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">👨‍🏫</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Guru Pembina</p>
+                  <p class="text-xs text-slate-500">pantau kelas · komentar · verifikasi bukti</p>
+                </div>
+                <div class="rounded-xl border border-blue-200 bg-white p-4 text-center shadow-sm">
+                  <div class="text-2xl">⚙️</div>
+                  <p class="mt-1 text-sm font-bold text-slate-800">Admin</p>
+                  <p class="text-xs text-slate-500">kelola akun · kelas · item · koreksi entri</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mockup dashboard -->
+            <div class="border-t border-slate-100 p-7 sm:p-9">
+              <h4 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-slate-400">
+                <span class="grid h-6 w-6 place-items-center rounded-md bg-blue-100 text-mutabaah-deep">4</span> Tampilan Aplikasi <span class="font-normal normal-case text-slate-400">(mockup — dashboard siswa)</span>
+              </h4>
+
+              <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 shadow-lg">
+                <!-- chrome browser -->
+                <div class="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-3 py-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+                  <span class="ml-2 flex-1 truncate rounded-md bg-white px-3 py-1 text-xs text-slate-400">mutabaah-adzkia.vercel.app</span>
+                </div>
+
+                <!-- app: sidebar + konten -->
+                <div class="flex" style="background:#eaf2fb">
+                  <!-- sidebar rail -->
+                  <aside class="hidden w-16 shrink-0 flex-col items-center gap-4 border-r border-slate-200 bg-white py-4 sm:flex">
+                    <div class="grid h-9 w-9 place-items-center rounded-lg bg-mutabaah text-[10px] font-bold text-white">AIS</div>
+                    <nav class="flex flex-col items-center gap-3 text-[9px] font-semibold">
+                      <span class="flex flex-col items-center gap-1 text-mutabaah-deep">
+                        <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-100"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+                        Beranda
+                      </span>
+                      <span class="flex flex-col items-center gap-1 text-slate-400">
+                        <span class="grid h-8 w-8 place-items-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                        Isi
+                      </span>
+                      <span class="flex flex-col items-center gap-1 text-slate-400">
+                        <span class="grid h-8 w-8 place-items-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+                        Sandi
+                      </span>
+                      <span class="flex flex-col items-center gap-1 text-slate-400">
+                        <span class="grid h-8 w-8 place-items-center"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+                        Keluar
+                      </span>
+                    </nav>
+                  </aside>
+
+                  <!-- konten utama -->
+                  <div class="min-w-0 flex-1 p-4 sm:p-5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="font-display text-sm font-bold text-slate-900 sm:text-base">Assalamu'alaikum, Ardhianto 👋</p>
+                        <p class="text-xs text-slate-500">Mutabaah yaumiyah · Juni 2026</p>
+                      </div>
+                      <div class="hidden text-right sm:block">
+                        <p class="text-xs font-bold text-slate-700">Ardhianto</p>
+                        <p class="text-[10px] text-slate-400">Siswa</p>
+                      </div>
+                    </div>
+
+                    <!-- tab bulan -->
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Jan</span>
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Feb</span>
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Mar</span>
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Apr</span>
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Mei</span>
+                      <span class="rounded-md bg-mutabaah px-2.5 py-1 text-[11px] font-bold text-white shadow">Jun</span>
+                      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Jul</span>
+                    </div>
+
+                    <!-- kartu istiqomah + shalat -->
+                    <div class="mt-3 grid gap-3 md:grid-cols-3">
+                      <div class="rounded-xl p-4 text-white shadow-sm md:col-span-2" style="background:linear-gradient(135deg,#2ba4e8,#1668c9)">
+                        <p class="text-xs font-semibold text-white/90">Istiqomah</p>
+                        <p class="mt-1 font-display text-3xl font-bold leading-none">0 <span class="align-middle text-sm font-semibold text-white/90">hari beruntun</span></p>
+                        <p class="mt-2 text-xs text-white/80">Belum isi hari ini</p>
+                        <span class="mt-3 inline-block rounded-lg bg-white/20 px-3 py-1.5 text-xs font-bold">Isi sekarang</span>
+                      </div>
+                      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <div class="flex items-center gap-3">
+                          <div class="grid h-16 w-16 shrink-0 place-items-center rounded-full" style="background:conic-gradient(var(--accent-mutabaah) 0% 75%, #e2e8f0 75% 100%)">
+                            <div class="grid h-12 w-12 place-items-center rounded-full bg-white">
+                              <span class="text-sm font-bold text-slate-800">75%</span>
+                            </div>
+                          </div>
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-800">Shalat berjamaah</p>
+                            <p class="text-[10px] text-slate-400">Termasuk masbuq · Juni 2026</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- konsistensi -->
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                      <div class="flex items-center justify-between">
+                        <p class="text-xs font-bold text-slate-800">Konsistensi Juni 2026</p>
+                        <p class="text-[10px] font-semibold text-mutabaah-deep">17 dari 30 hari terisi</p>
+                      </div>
+                      <div class="mt-3 flex h-16 items-end gap-1">
+                        <span class="flex-1 rounded-t" style="height:16px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:22px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:26px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:14px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:20px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:24px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t" style="height:18px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:22px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:16px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:26px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:20px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:14px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t" style="height:24px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:18px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:22px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t" style="height:16px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:20px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t" style="height:26px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t" style="height:18px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t" style="height:22px;background:var(--accent-mutabaah)"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                        <span class="flex-1 rounded-t bg-slate-200" style="height:8px"></span>
+                      </div>
+                      <p class="mt-2 text-[10px] text-slate-400">Klik satu hari untuk membuka isiannya.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- slot screenshot asli -->
+              <div class="mt-3 rounded-lg border border-dashed border-blue-300 bg-blue-50/50 px-4 py-3 text-center text-xs text-slate-500">
+                <!-- GANTI: ganti mockup di atas / tambahkan screenshot asli dashboard Mutabaah di sini (mis. <img src="mutabaah-dashboard.png">) -->
+                📷 Slot screenshot asli — tempel tangkapan layar dashboard Mutabaah Anda di sini.
+              </div>
+            </div>
+
+            <!-- Footer: tech, status/roadmap, peran -->
+            <div class="grid gap-8 border-t border-slate-100 bg-slate-50/60 p-7 sm:p-9 lg:grid-cols-3">
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Tech Stack</h4>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Next.js 16</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">TypeScript</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Tailwind CSS v4</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Supabase</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">PostgreSQL</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">RLS</span>
+                  <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">Storage</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Status &amp; Roadmap</h4>
+                <p class="mt-3 text-sm text-slate-600"><span class="font-bold text-mutabaah-deep">MVP 9 fase selesai</span> — auth, pengisian, bukti, verifikasi guru, dashboard, admin &amp; koreksi entri.</p>
+                <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  <span class="rounded bg-blue-100 px-2 py-0.5 font-semibold text-mutabaah-deep">✓ Auth</span>
+                  <span class="rounded bg-blue-100 px-2 py-0.5 font-semibold text-mutabaah-deep">✓ Pengisian</span>
+                  <span class="rounded bg-blue-100 px-2 py-0.5 font-semibold text-mutabaah-deep">✓ Bukti</span>
+                  <span class="rounded bg-blue-100 px-2 py-0.5 font-semibold text-mutabaah-deep">✓ Export</span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-500">Reminder (opsional)</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-slate-400">Peran Saya</h4>
+                <p class="mt-3 text-sm text-slate-600">Perancang &amp; pengembang — merancang skema &amp; kebijakan RLS, auth multi-peran, alur pengisian &amp; bukti, dashboard, hingga fitur ekspor.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECH STACK ================= -->
+    <section id="tech" class="overflow-hidden py-20">
+      <div class="mx-auto max-w-6xl reveal px-5 text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-indigo-500">Teknologi</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Tech Stack</h2>
+        <p class="mx-auto mt-4 max-w-xl text-slate-500">Perkakas yang saya gunakan membangun kedua proyek — dari perangkat keras hingga web.</p>
+      </div>
+
+      <div class="marquee mt-10">
+        <div class="marquee-track">
+          <!-- set 1 -->
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">⚡ Next.js</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">⚛️ React</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🔷 TypeScript</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🎨 Tailwind CSS</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🟢 Supabase</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🐘 PostgreSQL</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">⚙️ Edge Functions</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">📟 ESP32</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🔧 PlatformIO</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">💬 Telegram Bot API</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">▲ Vercel</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🌿 Git</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">🤖 Claude</span>
+          <!-- set 2 (duplikat untuk loop mulus) -->
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">⚡ Next.js</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">⚛️ React</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🔷 TypeScript</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🎨 Tailwind CSS</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🟢 Supabase</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🐘 PostgreSQL</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">⚙️ Edge Functions</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">📟 ESP32</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🔧 PlatformIO</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">💬 Telegram Bot API</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">▲ Vercel</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🌿 Git</span>
+          <span class="whitespace-nowrap rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm" aria-hidden="true">🤖 Claude</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= KONTAK / FOOTER ================= -->
+  <footer class="mt-10 px-5 py-16 text-white animate-grad" style="background:var(--grad-hero); background-size:200% 200%">
+    <div class="mx-auto max-w-4xl reveal text-center">
+      <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Terima kasih 🙏</h2>
+      <p class="mx-auto mt-3 max-w-lg text-white/80">Terima kasih telah melihat portofolio saya.</p>
+      <p class="mt-12 text-sm text-white/70">© <span id="year"></span> Syamil Al Hafizh Ardhianto — Dibuat dengan ❤️ menggunakan HTML &amp; Tailwind CSS.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar: latar solid + bayangan saat di-scroll
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      if (window.scrollY > 12) {
+        navbar.classList.add('bg-white/80', 'backdrop-blur', 'shadow-sm', 'border-b', 'border-slate-200/70');
+      } else {
+        navbar.classList.remove('bg-white/80', 'backdrop-blur', 'shadow-sm', 'border-b', 'border-slate-200/70');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Menu mobile toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.mobile-link').forEach((a) =>
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      })
+    );
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
